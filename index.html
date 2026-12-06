@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zano Alias Tool</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a1a;color:#e0e0ff;font-family:system-ui,sans-serif;padding:20px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{color:#8a6cff;margin-bottom:8px;text-align:center}
+  .sub{color:#999;margin-bottom:20px;text-align:center;font-size:.95rem}
+  .card{background:#111128;border:1px solid #2a2a4a;border-radius:14px;padding:20px;width:100%;max-width:460px}
+  label{display:block;margin:12px 0 6px;font-size:.9rem;color:#bbb}
+  input{width:100%;padding:12px;background:#0d0d20;border:1px solid #333;border-radius:8px;color:#fff;font-size:1rem}
+  button{width:100%;margin-top:12px;padding:12px;background:#6c4cff;color:#fff;border:none;border-radius:8px;font-size:1rem;cursor:pointer}
+  button:hover{background:#5a3aef}
+  .result{margin-top:16px;padding:12px;background:#0d0d20;border-radius:8px;word-break:break-all;min-height:40px}
+  .ok{color:#6cff9a} .bad{color:#ff6c6c}
+  .note{margin-top:16px;font-size:.8rem;color:#777;text-align:center;max-width:460px}
+</style>
+</head>
+<body>
+  <h1>Zano Alias Tool</h1>
+  <div class="sub">Validate & generate aliases (6–25 chars, a-z 0-9 . -)</div>
+  <div class="card">
+    <label>Check Alias</label>
+    <input id="check" placeholder="myalias or @myalias">
+    <button onclick="validate()">Validate</button>
+    <div id="checkResult" class="result"></div>
+
+    <label style="margin-top:20px">Generate Random</label>
+    <button onclick="generate()">Generate Valid Alias</button>
+    <div id="genResult" class="result"></div>
+  </div>
+  <div class="note">Rules: 6–25 characters. Lowercase letters, numbers, dots and hyphens. Shorter ones are reserved.</div>
+<script>
+function isValid(alias) {
+  alias = alias.replace(/^@/, '').toLowerCase();
+  if (alias.length < 6 || alias.length > 25) return false;
+  return /^[a-z0-9.\-]+$/.test(alias);
+}
+function validate() {
+  const v = document.getElementById('check').value.trim();
+  const el = document.getElementById('checkResult');
+  if (!v) { el.textContent = 'Enter an alias'; el.className = 'result bad'; return; }
+  const clean = v.replace(/^@/, '').toLowerCase();
+  if (isValid(v)) {
+    el.innerHTML = `<span class="ok">Valid: @${clean}</span><br>Length: ${clean.length}`;
+    el.className = 'result';
+  } else {
+    el.innerHTML = '<span class="bad">Invalid</span><br>Must be 6–25 chars, a-z 0-9 . - only';
+    el.className = 'result';
+  }
+}
+function generate() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const len = 6 + Math.floor(Math.random() * 8);
+  let a = '';
+  for (let i = 0; i < len; i++) a += chars[Math.floor(Math.random() * chars.length)];
+  document.getElementById('genResult').innerHTML = `@${a}<br><small>Length ${a.length}</small>`;
+}
+</script>
+</body>
+</html>
